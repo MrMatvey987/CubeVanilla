@@ -847,3 +847,47 @@ header,main,footer { position:relative; z-index:1; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+
+/* ── Исправление движущихся эффектов в окне покупки и на оплате ── */
+body:has(.modal.open) .block-canvas,
+body:has(.modal.open) .bg-glow {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+.modal-backdrop {
+  background: rgba(4,4,8,.96) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.modal-card {
+  background: #111114 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.modal-card::after,
+.pay-card::after {
+  animation: none !important;
+  transform: translateX(-120%) !important;
+  opacity: 0 !important;
+}
+.pay-card {
+  animation: none !important;
+  background-size: auto !important;
+}
+.qr-frame {
+  margin: 8px auto 4px;
+  overflow: hidden;
+}
+.qr-inner {
+  display: grid;
+  place-items: center;
+  width: 224px;
+  height: 224px;
+}
+.qr-inner canvas,
+.qr-inner img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
