@@ -14,14 +14,15 @@
     return;
   }
 
-  const qrFrame = $('#qrFrame');
-  const qrTarget = $('#paymentQr');
+  const reopenButton = $('#reopenPaymentBtn');
   const copyButton = $('#copyPayLinkBtn');
   const checkButton = $('#paidBtn');
   const statusText = $('#payStatusText');
 
   $('#payQrPanel').hidden = false;
   checkButton.textContent = 'Проверить оплату';
+  copyButton.hidden = true;
+  reopenButton.hidden = true;
   statusText.textContent = 'Создаём защищённый счёт Millida…';
 
   const rows = [
@@ -64,50 +65,6 @@
     checkButton.disabled = true;
   }
 
-  function loadQrLibrary(urls) {
-    if (window.QRCode) return Promise.resolve(true);
-    if (!urls.length) return Promise.resolve(false);
-    return new Promise(resolve => {
-      const script = document.createElement('script');
-      script.src = urls[0];
-      script.async = true;
-      script.onload = () => resolve(!!window.QRCode);
-      script.onerror = () => resolve(false);
-      document.head.appendChild(script);
-    }).then(ok => ok ? true : loadQrLibrary(urls.slice(1)));
-  }
-
-  async function renderQr(url) {
-    if (!url) return;
-    paymentUrl = url;
-    sessionStorage.setItem('cv_payment_url', paymentUrl);
-    qrFrame.hidden = false;
-    copyButton.hidden = false;
-    qrTarget.innerHTML = '<span class="qr-loading">Готовим QR-код…</span>';
-
-    const ready = await loadQrLibrary([
-      'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
-      'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'
-    ]);
-
-    if (!ready) {
-      qrTarget.textContent = 'Не удалось загрузить генератор QR. Используй кнопку «Скопировать ссылку на оплату».';
-      setStatus('Счёт создан, но генератор QR недоступен. Ссылка на оплату готова.');
-      return;
-    }
-
-    qrTarget.innerHTML = '';
-    new window.QRCode(qrTarget, {
-      text: paymentUrl,
-      width: 224,
-      height: 224,
-      colorDark: '#111111',
-      colorLight: '#ffffff',
-      correctLevel: window.QRCode.CorrectLevel.M
-    });
-    setStatus('QR-код готов. Отсканируй его телефоном для оплаты.');
-  }
-
   async function copyPaymentLink() {
     if (!paymentUrl) return;
     try {
@@ -143,7 +100,6 @@
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Не удалось проверить оплату.');
 
-      if (data.paymentUrl && !paymentUrl) renderQr(data.paymentUrl);
       if (data.amountKopecks != null) $('#payAmount').textContent = money(data.amountKopecks / 100);
 
       if (data.status === 'paid' || data.status === 'delivered') {
@@ -211,12 +167,10 @@
       if (orderToken) sessionStorage.setItem('cv_order_token', orderToken);
       sessionStorage.setItem('cv_invoice_created_at', String(Date.now()));
       $('#payAmount').textContent = money(data.amount);
-      renderQr(data.paymentUrl);
-
-      $('#payIntro').textContent = 'Отсканируй QR-код телефоном. Страница CubeVanilla останется открытой.';
-      setStatus('Счёт создан. Отсканируй QR-код для перехода на защищённую кассу.');
-      checkButton.disabled = false;
-      startPolling();
+      $('#payIntro').textContent = 'Сейчас откроется защищённая касса Millida. После оплаты ты вернёшься сюда автоматически.';
+      setStatus('Счёт создан. Открываем защищённую кассу Millida…');
+      window.location.assign(data.paymentUrl);
+      return;
     } catch (error) {
       showError(error.name === 'AbortError'
         ? 'Millida не ответила за 20 секунд. Обнови страницу и попробуй ещё раз.'
@@ -228,10 +182,14 @@
 
   copyButton.addEventListener('click', copyPaymentLink);
   checkButton.addEventListener('click', checkStatus);
+  reopenButton.addEventListener('click', () => {
+    if (paymentUrl) window.location.assign(paymentUrl);
+  });
 
-  if (paymentUrl) renderQr(paymentUrl);
   if (invoiceId) {
-    setStatus('Проверяем созданный счёт…');
+    setStatus('Проверяем статус счёта после возврата из Millida…');
+    $('#payIntro').textContent = 'Если ты ещё не завершил оплату, можешь снова открыть защищённую кассу.';
+    reopenButton.hidden = !paymentUrl;
     checkButton.disabled = false;
     startPolling();
   } else {
