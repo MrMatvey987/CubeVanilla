@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Правила — CubeVanilla</title>
+  <meta name="description" content="Правила Minecraft-сервера CubeVanilla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+</div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="logo" aria-label="На главную">
+        <span class="logo-mark" id="logoMark">C</span>
+        <img class="logo-img" id="logoImg" alt="" hidden />
+        <span class="logo-text" id="logoText">CubeVanilla</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html#top" class="nav-link">Главная</a>
+        <a href="index.html#shop" class="nav-link">Магазин</a>
+        <a href="rules.html" class="nav-link active">Правила</a>
+        <a href="how-to-join.html" class="nav-link">Как зайти</a>
+        <a href="launcher.html" class="nav-link">Лаунчер</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section rules-hero" id="top">
+      <div class="container">
+        <span class="section-kicker hero-anim" style="--delay:0s">ПРАВИЛА СЕРВЕРА</span>
+        <h1 class="hero-title hero-anim" style="--delay:.08s">Правила <span class="gradient-text">CubeVanilla</span></h1>
+        <p class="hero-desc hero-anim" style="--delay:.16s" id="rulesIntro"></p>
+        <div class="rules-summary hero-anim" style="--delay:.24s">
+          <div class="rules-summary-item"><b id="rulesCount">—</b><span>правил всего</span></div>
+          <div class="rules-summary-item"><b id="rulesCategories">—</b><span>разделов</span></div>
+          <div class="rules-summary-item"><b>1.21.11</b><span>версия игры</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt rules-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">ОБЯЗАТЕЛЬНО К ОЗНАКОМЛЕНИЮ</span>
+            <h2 class="section-title">Полный список правил</h2>
+            <p class="section-desc">Нарушение правил ведёт к предупреждению, муту или бану.</p>
+          </div>
+          <div class="table-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="rulesSearch" placeholder="Поиск по правилам" />
+          </div>
+        </div>
+
+        <nav class="rules-nav reveal" id="rulesNav" aria-label="Разделы правил"></nav>
+        <div class="rules-layout reveal">
+          <div class="rules-list" id="rulesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section section reveal">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <span class="section-kicker">ГОТОВ ИГРАТЬ?</span>
+            <h2>Заходи на сервер</h2>
+            <p id="rulesIp">—</p>
+          </div>
+          <a href="index.html#top" class="btn btn-primary">На главную →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark" id="footerLogoMark">C</span>
+          <img class="logo-img" id="footerLogoImg" alt="" hidden />
+          <span class="logo-text" id="footerLogoText">CubeVanilla</span>
+        </div>
+        <p id="footerText"></p>
+      </div>
+      <div class="footer-nav" id="footerLinks"></div>
+      <div class="footer-socials-wrap">
+        <span class="footer-socials-label">Мы в соцсетях</span>
+        <div class="footer-socials" id="socials"></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span id="footerName"></span>. Все права защищены.</span>
+      <span class="footer-bottom-ip">Java: <b id="footerIp">—</b></span>
+    </div>
+  </footer>
+
+  <!-- Модалка входа (общая для всех страниц) -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <div class="modal-head">
+        <span class="section-kicker">ВХОД</span>
+        <h3 class="modal-title">Войти</h3>
+        <p class="modal-sub">Введи ник — он подставится при покупке.</p>
+      </div>
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Ник игрока</span>
+          <input type="text" id="loginNickname" placeholder="Например: MrMatvey987" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>

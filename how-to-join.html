@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Как зайти на сервер — CubeVanilla</title>
+  <meta name="description" content="Инструкция: как зайти на Minecraft-сервер CubeVanilla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+</div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="logo" aria-label="На главную">
+        <span class="logo-mark" id="logoMark">C</span>
+        <img class="logo-img" id="logoImg" alt="" hidden />
+        <span class="logo-text" id="logoText">CubeVanilla</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html#top" class="nav-link">Главная</a>
+        <a href="index.html#shop" class="nav-link">Магазин</a>
+        <a href="rules.html" class="nav-link">Правила</a>
+        <a href="how-to-join.html" class="nav-link active">Как зайти</a>
+        <a href="launcher.html" class="nav-link">Лаунчер</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section rules-hero" id="top">
+      <div class="container">
+        <span class="section-kicker hero-anim" style="--delay:0s">ИНСТРУКЦИЯ ДЛЯ НОВИЧКОВ</span>
+        <h1 class="hero-title hero-anim" style="--delay:.08s">Как <span class="gradient-text">зайти</span></h1>
+        <p class="hero-desc hero-anim" style="--delay:.16s">Всё просто: скачай игру, добавь адрес сервера в мультиплеер — и ты в ванильном мире CubeVanilla.</p>
+        <div class="rules-summary hero-anim" style="--delay:.24s">
+          <div class="rules-summary-item"><b>5</b><span>шагов</span></div>
+          <div class="rules-summary-item"><b id="guideIp">—</b><span>адрес сервера</span></div>
+          <div class="rules-summary-item"><b id="guideVersion">—</b><span>версия</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">ПОШАГОВО</span>
+            <h2 class="section-title">Подключение за 2 минуты</h2>
+            <p class="section-desc">Следуй шагам — если что-то пойдёт не так, ответы ниже.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-num">01</span><span class="step-icon">💿</span>
+            <h3>Установи Minecraft</h3>
+            <p>Нужна Java-версия игры 1.21.11. Рекомендуем <b id="guideLauncherName">Cube Visuals Launcher</b> — в нём встроен только наш визуал Cube Visuals. <a href="launcher.html">Скачать лаунчер</a>.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">02</span><span class="step-icon">🌐</span>
+            <h3>Открой мультиплеер</h3>
+            <p>В главном меню выбери «Мультиплеер», затем кнопку «Добавить сервер» (или «Прямое подключение»).</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">03</span><span class="step-icon">📋</span>
+            <h3>Введи адрес</h3>
+            <p>Вставь адрес сервера из блока ниже. Порт указывать обязательно — он нестандартный.</p>
+            <div class="ip-box guide-ip">
+              <div class="ip-box-info"><span class="ip-box-label">АДРЕС ДЛЯ ВХОДА</span><span class="ip-box-value" id="guideIpBox">—</span></div>
+              <button class="copy-btn" id="guideCopyBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">04</span><span class="step-icon">⚙️</span>
+            <h3>Проверь версию</h3>
+            <p>Поддерживается версия <b id="guideVersionText">1.21.11</b>. Если игра другой версии — переключи её в лаунчере и нажми «Готово».</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">05</span><span class="step-icon">🚀</span>
+            <h3>Присоединяйся</h3>
+            <p>Сервер появится в списке. Дважды кликни по нему — и ты в игре. Перед входом прочитай <a href="rules.html">правила сервера</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">ЧАСТЫЕ ВОПРОСЫ</span>
+            <h2 class="section-title">Не получается зайти?</h2>
+          </div>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Сервер не отображается в списке</summary>
+            <p>Проверь, что адрес введён без ошибок и порт указан полностью. Если лаунчер не добавляет сервер, используй «Прямое подключение».</p>
+          </details>
+          <details class="faq-item">
+            <summary>Пишет «Ошибка подключения»</summary>
+            <p>Убедись, что версия игры совпадает с поддерживаемой, и попробуй перезапустить лаунчер. Иногда помогает смена DNS на 1.1.1.1 или 8.8.8.8.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужна ли лицензионная версия?</summary>
+            <p>Сервер рассчитан на Java-издание Minecraft. Используй официальную версию игры — так ты получишь полную поддержку.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как сменить ник?</summary>
+            <p>Ник меняется в настройках лаунчера или аккаунта Microsoft. После смены ника заново войди на сервер.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section section reveal">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <span class="section-kicker">ДО ВХОДА</span>
+            <h2>Ознакомься с правилами</h2>
+            <p>Так игра будет комфортнее всем.</p>
+          </div>
+          <a href="rules.html" class="btn btn-primary">Открыть правила →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark" id="footerLogoMark">C</span>
+          <img class="logo-img" id="footerLogoImg" alt="" hidden />
+          <span class="logo-text" id="footerLogoText">CubeVanilla</span>
+        </div>
+        <p id="footerText"></p>
+      </div>
+      <div class="footer-nav" id="footerLinks"></div>
+      <div class="footer-socials-wrap">
+        <span class="footer-socials-label">Мы в соцсетях</span>
+        <div class="footer-socials" id="socials"></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span id="footerName">CubeVanilla</span>. Все права защищены.</span>
+      <span class="footer-bottom-ip">Java: <b id="footerIp">—</b></span>
+    </div>
+  </footer>
+
+  <!-- Модалка входа оставлена для совместимости со скриптами -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card-sm"><button class="modal-close" data-close>×</button>
+      <form id="loginForm"><input type="text" id="loginNickname" hidden /></form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="effects.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>

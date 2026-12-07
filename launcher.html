@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Установка лаунчера — CubeVanilla</title>
+  <meta name="description" content="Установка рекомендуемого лаунчера CubeVanilla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+</div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="logo" aria-label="На главную">
+        <span class="logo-mark" id="logoMark">C</span>
+        <img class="logo-img" id="logoImg" alt="" hidden />
+        <span class="logo-text" id="logoText">CubeVanilla</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html#top" class="nav-link">Главная</a>
+        <a href="index.html#shop" class="nav-link">Магазин</a>
+        <a href="rules.html" class="nav-link">Правила</a>
+        <a href="how-to-join.html" class="nav-link">Как зайти</a>
+        <a href="launcher.html" class="nav-link active">Лаунчер</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pay-page">
+    <div class="container">
+      <a href="index.html" class="back-link">← Вернуться на главную</a>
+      <div class="pay-head hero-anim" style="--delay:0s">
+        <span class="section-kicker">РЕКОМЕНДУЕМЫЙ ЛАУНЧЕР</span>
+        <h1 class="section-title">Установка <span class="gradient-text">лаунчера</span></h1>
+        <p class="section-desc">Нажми кнопку «Скачать» — начнётся отсчёт, и через 5 секунд файл скачается автоматически.</p>
+      </div>
+
+      <div class="install-layout hero-anim" style="--delay:.12s">
+        <section class="install-card reveal visible">
+          <div class="install-icon">🚀</div>
+          <h2 id="installName">Cube Visuals Launcher</h2>
+          <p id="installDesc"></p>
+          <div class="launcher-clients" id="installClients"></div>
+        </section>
+
+        <section class="install-card install-progress reveal visible">
+          <div class="install-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" id="installRing" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span id="installTimer">5</span>
+          </div>
+          <h3 id="installStatus">Готов к установке</h3>
+          <p id="installSub">Нажми «Скачать» — начнётся отсчёт 5 секунд.</p>
+          <div class="install-bar"><i id="installBar"></i></div>
+          <button class="btn btn-primary btn-block" id="startDownloadBtn">Скачать лаунчер</button>
+          <button class="btn btn-outline btn-block" id="manualDownloadBtn" hidden>Скачать вручную</button>
+          <p class="pay-demo-note" id="installNote"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark" id="footerLogoMark">C</span>
+          <img class="logo-img" id="footerLogoImg" alt="" hidden />
+          <span class="logo-text" id="footerLogoText">CubeVanilla</span>
+        </div>
+        <p id="footerText"></p>
+      </div>
+      <div class="footer-nav" id="footerLinks"></div>
+      <div class="footer-socials-wrap">
+        <span class="footer-socials-label">Мы в соцсетях</span>
+        <div class="footer-socials" id="socials"></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span id="footerName">CubeVanilla</span>. Все права защищены.</span>
+      <span class="footer-bottom-ip">Java: <b id="footerIp">—</b></span>
+    </div>
+  </footer>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card-sm"><button class="modal-close" data-close>×</button>
+      <form id="loginForm"><input type="text" id="loginNickname" hidden /></form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="effects.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>
