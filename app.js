@@ -575,6 +575,7 @@
         sessionStorage.removeItem('cv_invoice_id');
         sessionStorage.removeItem('cv_payment_url');
         sessionStorage.removeItem('cv_order_token');
+        sessionStorage.removeItem('cv_invoice_created_at');
         sessionStorage.setItem('cv_order', JSON.stringify(order));
         window.location.href = 'pay.html';
         return;
