@@ -29,7 +29,7 @@
     ['Товар', order.product]
   ];
   if (order.duration) rows.push(['Срок', order.duration]);
-  rows.push(['Выбранный способ', order.payment], ['Почта', order.email]);
+  rows.push(['Предпочтительный способ', order.payment], ['Почта', order.email]);
   $('#payOrder').innerHTML = rows.map(r =>
     '<div class="pay-order-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'
   ).join('');
