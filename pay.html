@@ -64,10 +64,10 @@
           <div class="pay-status"><span class="pulse-dot"></span><span id="payStatusText">Создаём счёт…</span></div>
           <h3 class="pay-qr-title">Защищённая оплата</h3>
           <p class="pay-qr-hint">Отсканируй QR-код телефоном. Он откроет защищённую кассу Millida, а CubeVanilla останется открытым и автоматически проверит оплату. Доступный способ оплаты выбирается на кассе.</p>
-          <div class="qr-frame" id="qrFrame" hidden><div class="qr-inner" id="paymentQr"></div></div>
-          <p class="pay-timer" id="payInstructions">После оплаты не закрывай эту страницу. Подтверждение появится автоматически.</p>
+          <p class="pay-timer" id="payInstructions">После оплаты Millida вернёт тебя на эту страницу, а CubeVanilla проверит статус счёта.</p>
           <div class="pay-actions">
-            <button class="btn btn-primary btn-block" id="paidBtn" disabled>Подождите…</button>
+            <button class="btn btn-primary btn-block" id="paidBtn" disabled>Проверить оплату</button>
+            <button class="btn btn-outline btn-block" id="reopenPaymentBtn" hidden>Открыть кассу Millida</button>
             <button class="btn btn-outline btn-block" id="copyPayLinkBtn" hidden>Скопировать ссылку на оплату</button>
           </div>
         </section>
