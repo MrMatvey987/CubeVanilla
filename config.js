@@ -16,7 +16,6 @@ window.SITE_CONFIG = {
   description: 'Чистая ваниль, честная экономика и привилегии для тех, кто поддерживает сервер. Заходи и строй свой мир.',
 
   ip: 'cubevanilla.run.place',
-  port: 25994,
   version: '1.21.11 — 1.21.11',
   software: 'Purpur',
   maxPlayers: 70,
