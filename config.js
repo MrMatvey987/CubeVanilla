@@ -147,25 +147,6 @@ window.SITE_CONFIG = {
     { id: 'forever',label: 'Навсегда', multiplier: 1,    badge: 'ВЫГОДНО' }
   ],
 
-  /* ── 5. СПОСОБЫ ОПЛАТЫ ─────────────────────────────────────────────── */
-  paymentMethods: [
-    { id: 'sbp',    name: 'СБП',              desc: 'По QR-коду, без комиссии', icon: '📱', hint: 'Система быстрых платежей' },
-    { id: 'card',   name: 'Банковская карта', desc: 'Visa, Mastercard, МИР',    icon: '💳', hint: 'Visa · Mastercard · МИР' },
-    { id: 'crypto', name: 'Криптовалюта',     desc: 'USDT, BTC, ETH',           icon: '₿',  hint: 'USDT (TRC20), BTC, ETH' }
-  ],
-
-  /* ── 5b. СВОЯ СТРАНИЦА ОПЛАТЫ С QR ───────────────────────────────────── */
-  paymentPage: {
-    enabled: true,      // true → после выбора способа оплаты уходим на pay.html
-    apiUrl: '',         // бэкенд-create: POST JSON заказа → { qrData, paymentUrl, id }
-    statusUrl: '',      // бэкенд-status: GET ?id=... → { status: 'paid'|'pending' }
-    demoQrData: 'https://cubevanilla.millida.trade/',
-    // Что кодировать в QR для криптовалюты в демо-режиме (адрес кошелька/счёта)
-    cryptoDemoData: 'USDT TRC20: TQyourDemoWalletAddressReplaceMe',
-    qrHint: 'Отсканируй QR-код в приложении банка или через СБП',
-    lifetimeMinutes: 15
-  },
-
   /* ── 6. ПРОМОКОДЫ (скидка в %) ─────────────────────────────────────── */
   promoCodes: {
     'CUBE10': 10,
