@@ -39,6 +39,16 @@
 
   let invoiceId = sessionStorage.getItem('cv_invoice_id');
   let paymentUrl = sessionStorage.getItem('cv_payment_url') || '';
+  let orderToken = sessionStorage.getItem('cv_order_token') || '';
+
+  // Старый счёт из предыдущей версии не содержал сохранённую ссылку.
+  // Не пытаемся бесконечно проверять его: создаём новый счёт для этого заказа.
+  if (invoiceId && !paymentUrl) {
+    sessionStorage.removeItem('cv_invoice_id');
+    sessionStorage.removeItem('cv_payment_url');
+    sessionStorage.removeItem('cv_order_token');
+    invoiceId = null;
+  }
   let busy = false;
   let checking = false;
   let pollId = null;
@@ -52,28 +62,48 @@
     checkButton.disabled = true;
   }
 
-  function renderQr(url) {
+  function loadQrLibrary(urls) {
+    if (window.QRCode) return Promise.resolve(true);
+    if (!urls.length) return Promise.resolve(false);
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = urls[0];
+      script.async = true;
+      script.onload = () => resolve(!!window.QRCode);
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    }).then(ok => ok ? true : loadQrLibrary(urls.slice(1)));
+  }
+
+  async function renderQr(url) {
     if (!url) return;
     paymentUrl = url;
     sessionStorage.setItem('cv_payment_url', paymentUrl);
     qrFrame.hidden = false;
     copyButton.hidden = false;
+    qrTarget.innerHTML = '<span class="qr-loading">Готовим QR-код…</span>';
 
-    if (!window.QRCode) {
-      qrTarget.textContent = 'QR-код не загрузился. Скопируй ссылку на оплату ниже.';
-      setStatus('Счёт создан. Библиотека QR временно недоступна, можно скопировать ссылку.');
+    const ready = await loadQrLibrary([
+      'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+      'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'
+    ]);
+
+    if (!ready) {
+      qrTarget.textContent = 'Не удалось загрузить генератор QR. Используй кнопку «Скопировать ссылку на оплату».';
+      setStatus('Счёт создан, но генератор QR недоступен. Ссылка на оплату готова.');
       return;
     }
 
     qrTarget.innerHTML = '';
-    new QRCode(qrTarget, {
+    new window.QRCode(qrTarget, {
       text: paymentUrl,
       width: 224,
       height: 224,
       colorDark: '#111111',
       colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
+      correctLevel: window.QRCode.CorrectLevel.M
     });
+    setStatus('QR-код готов. Отсканируй его телефоном для оплаты.');
   }
 
   async function copyPaymentLink() {
@@ -173,8 +203,10 @@
       if (!data.id || !data.paymentUrl) throw new Error('Millida вернула неполную информацию о счёте.');
 
       invoiceId = String(data.id);
+      orderToken = String(data.externalId || '');
       sessionStorage.setItem('cv_invoice_id', invoiceId);
       sessionStorage.setItem('cv_payment_url', data.paymentUrl);
+      if (orderToken) sessionStorage.setItem('cv_order_token', orderToken);
       $('#payAmount').textContent = money(data.amount);
       renderQr(data.paymentUrl);
 
