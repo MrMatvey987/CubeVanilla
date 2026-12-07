@@ -524,7 +524,7 @@
         $('[data-error-for="nickname"]').textContent = 'Ник: 3–16 символов, латиница, цифры и _.';
         valid = false;
       }
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         $('#fieldEmail').classList.add('invalid');
         $('[data-error-for="email"]').textContent = 'Введи корректную почту.';
         valid = false;
