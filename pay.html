@@ -63,7 +63,9 @@
         <section class="pay-card pay-card-qr cp-panel reveal visible" id="payQrPanel">
           <div class="pay-status"><span class="pulse-dot"></span><span id="payStatusText">Создаём счёт…</span></div>
           <h3 class="pay-qr-title">Защищённая оплата</h3>
-          <p class="pay-qr-hint">Оплата проходит на защищённой странице Millida. Данные банковской карты сайт CubeVanilla не запрашивает и не хранит.</p>
+          <p class="pay-qr-hint">Отсканируй QR-код телефоном. Он откроет защищённую кассу Millida, а CubeVanilla останется открытым и автоматически проверит оплату.</p>
+          <div class="qr-frame" id="qrFrame" hidden><div class="qr-inner" id="paymentQr"></div></div>
+          <p class="pay-timer" id="payInstructions">После оплаты не закрывай эту страницу. Подтверждение появится автоматически.</p>
           <div class="pay-actions">
             <button class="btn btn-primary btn-block" id="paidBtn" disabled>Подождите…</button>
             <button class="btn btn-outline btn-block" id="copyPayLinkBtn" hidden>Скопировать ссылку на оплату</button>
@@ -113,6 +115,7 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="pay.js"></script>
   <script src="effects.js"></script>
 </body>
