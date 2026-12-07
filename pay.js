@@ -40,13 +40,15 @@
   let invoiceId = sessionStorage.getItem('cv_invoice_id');
   let paymentUrl = sessionStorage.getItem('cv_payment_url') || '';
   let orderToken = sessionStorage.getItem('cv_order_token') || '';
+  const invoiceCreatedAt = Number(sessionStorage.getItem('cv_invoice_created_at') || 0);
+  const invoiceLifetime = Math.max(1, Number(window.SITE_CONFIG?.paymentPage?.lifetimeMinutes || 15)) * 60 * 1000;
 
-  // Старый счёт из предыдущей версии не содержал сохранённую ссылку.
-  // Не пытаемся бесконечно проверять его: создаём новый счёт для этого заказа.
-  if (invoiceId && !paymentUrl) {
+  // Старые счета без ссылки и счета старше срока жизни не восстанавливаем.
+  if (invoiceId && (!paymentUrl || !invoiceCreatedAt || Date.now() - invoiceCreatedAt > invoiceLifetime)) {
     sessionStorage.removeItem('cv_invoice_id');
     sessionStorage.removeItem('cv_payment_url');
     sessionStorage.removeItem('cv_order_token');
+    sessionStorage.removeItem('cv_invoice_created_at');
     invoiceId = null;
   }
   let busy = false;
@@ -207,6 +209,7 @@
       sessionStorage.setItem('cv_invoice_id', invoiceId);
       sessionStorage.setItem('cv_payment_url', data.paymentUrl);
       if (orderToken) sessionStorage.setItem('cv_order_token', orderToken);
+      sessionStorage.setItem('cv_invoice_created_at', String(Date.now()));
       $('#payAmount').textContent = money(data.amount);
       renderQr(data.paymentUrl);
 
