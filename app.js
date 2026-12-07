@@ -367,7 +367,7 @@
     const total = Math.round(unit * qty * (1 - discount / 100));
     $('#totalValue').textContent = money(total);
     $('#totalOld').textContent = discount ? money(unit * qty) : '';
-    $('#payBtn').textContent = 'Подтвердить оплату · ' + money(total);
+    $('#toPaymentBtn').textContent = 'Оплатить · ' + money(total);
     if (currentProduct.isCurrency) {
       $('#checkoutQtyDisplay').textContent = `${fmt(qty)} ${currencyWord(qty)} · ${money(unit * qty)}`;
       const cs = $('#checkoutSlider');
@@ -467,8 +467,9 @@
       });
     }
 
-    resetPaymentMethods();
-    setStep(1);
+    $('#checkoutKicker').textContent = 'ОФОРМЛЕНИЕ ЗАКАЗА';
+    $('#checkoutSub').textContent = 'Проверь данные, прими соглашение и перейди к оплате через Millida.';
+    $('#toPaymentBtn').disabled = !$('#fieldAgree').checked;
     updateTotal();
     openModal($('#checkoutModal'));
   }
@@ -507,92 +508,174 @@
     });
     $('#fieldPromo').addEventListener('input', () => { discount = 0; $('#promoMsg').textContent = ''; updateTotal(); });
 
-    // Шаг 1 → шаг 2 (выбор способа оплаты)
-    $('#toPaymentBtn').addEventListener('click', () => {
-      let ok = true;
+    $('#checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = $('#toPaymentBtn');
+      if (button.disabled) return;
+
       const nick = $('#fieldNickname').value.trim();
       const email = $('#fieldEmail').value.trim();
       $$('.field input').forEach(i => i.classList.remove('invalid'));
       $$('.field-error').forEach(el => el.textContent = '');
 
-      if (nick.length < 3) {
+      let valid = true;
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
         $('#fieldNickname').classList.add('invalid');
-        $('[data-error-for="nickname"]').textContent = 'Обязательно укажи ник (минимум 3 символа)';
-        ok = false;
+        $('[data-error-for="nickname"]').textContent = 'Ник: 3–16 символов, латиница, цифры и _.';
+        valid = false;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
         $('#fieldEmail').classList.add('invalid');
-        $('[data-error-for="email"]').textContent = 'Введи корректную почту';
-        ok = false;
+        $('[data-error-for="email"]').textContent = 'Введи корректную почту.';
+        valid = false;
       }
       if (!$('#fieldAgree').checked) {
-        $('[data-error-for="agree"]').textContent = 'Нужно согласиться с правилами сервера';
-        ok = false;
+        $('[data-error-for="agree"]').textContent = 'Нужно принять соглашение.';
+        valid = false;
       }
-      if (!ok) return;
-      localStorage.setItem('cv_nickname', nick);
-      localStorage.setItem('cv_email', email);
-      resetPaymentMethods();
-      setStep(2);
-    });
+      if (!valid) return;
 
-    $('#backToDetailsBtn').addEventListener('click', () => setStep(1));
-
-    // Шаг 2 → подтверждение
-    $('#checkoutForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if ($('#checkoutStep2').hidden) return;
-      const paymentInput = $('input[name="payment"]:checked');
-      if (!paymentInput) {
-        $('[data-error-for="payment"]').textContent = 'Выбери способ оплаты';
-        return;
-      }
-      const nick = $('#fieldNickname').value.trim();
-      const email = $('#fieldEmail').value.trim();
       const qty = currentQty();
       const unit = unitPrice();
       const total = Math.round(unit * qty * (1 - discount / 100));
-      localStorage.setItem('cv_nickname', nick);
-      localStorage.setItem('cv_email', email);
-
       const order = {
         nickname: nick,
-        email: email,
+        email,
         product: currentProduct.title + (currentProduct.isCurrency ? ' × ' + fmt(qty) : ''),
         duration: currentDuration ? currentDuration.label : '',
-        payment: paymentInput.value,
         amount: total,
         productId: currentProduct.id,
-        qty: qty,
+        qty,
         durationId: currentDuration ? currentDuration.id : '',
         promoCode: discount > 0 ? $('#fieldPromo').value.trim().toUpperCase() : '',
         createdAt: Date.now()
       };
 
-      if (C.paymentPage && C.paymentPage.enabled) {
-        // Новый заказ не должен повторно использовать старый счёт или QR.
+      localStorage.setItem('cv_nickname', nick);
+      localStorage.setItem('cv_email', email);
+      button.disabled = true;
+      button.textContent = 'Создаём счёт Millida…';
+
+      try {
         sessionStorage.removeItem('cv_order');
         sessionStorage.removeItem('cv_invoice_id');
         sessionStorage.removeItem('cv_payment_url');
         sessionStorage.removeItem('cv_order_token');
         sessionStorage.removeItem('cv_invoice_created_at');
-        sessionStorage.setItem('cv_order', JSON.stringify(order));
-        window.location.href = 'pay.html';
-        return;
-      }
 
-      $('#checkoutFormWrap').hidden = true;
-      $('#successScreen').hidden = false;
-      $('#successText').textContent = `Товар «${currentProduct.title}» ждёт тебя в игре. Инструкция отправлена на почту ${email}.`;
-      const details = [
-        `<div><span>Ник</span><b>${esc(nick)}</b></div>`,
-        `<div><span>Товар</span><b>${esc(order.product)}</b></div>`
-      ];
-      if (order.duration) details.push(`<div><span>Срок</span><b>${esc(order.duration)}</b></div>`);
-      details.push(`<div><span>Оплата</span><b>${esc(order.payment)}</b></div>`);
-      details.push(`<div><span>Сумма</span><b>${money(total)}</b></div>`);
-      $('#successDetails').innerHTML = details.join('');
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        let response;
+        try {
+          response = await fetch('https://cubevanilla-payment.matvejminkevic46.workers.dev/api/create-invoice', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nickname: nick,
+              email,
+              productId: currentProduct.id,
+              qty,
+              durationId: order.durationId,
+              promoCode: order.promoCode
+            }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Не удалось создать счёт Millida.');
+        if (!data.id || !data.paymentUrl) throw new Error('Millida вернула неполную информацию о счёте.');
+
+        sessionStorage.setItem('cv_order', JSON.stringify(order));
+        sessionStorage.setItem('cv_invoice_id', String(data.id));
+        sessionStorage.setItem('cv_payment_url', String(data.paymentUrl));
+        if (data.externalId) sessionStorage.setItem('cv_order_token', String(data.externalId));
+        sessionStorage.setItem('cv_invoice_created_at', String(Date.now()));
+
+        window.location.assign(data.paymentUrl);
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = 'Оплатить · ' + money(total);
+        const message = error.name === 'AbortError'
+          ? 'Millida не ответила за 20 секунд. Попробуй ещё раз.'
+          : (error.message || 'Не удалось создать счёт.');
+        const errorEl = document.querySelector('[data-error-for="payment"]');
+        if (errorEl) errorEl.textContent = message;
+        else alert(message);
+      }
     });
+  }
+
+  function initPaymentReturn() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('payment')) return;
+
+    let order = null;
+    try { order = JSON.parse(sessionStorage.getItem('cv_order') || 'null'); } catch {}
+    const invoiceId = sessionStorage.getItem('cv_invoice_id');
+    if (!invoiceId || !order) return;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal open';
+    overlay.style.zIndex = '99999';
+    overlay.innerHTML = `
+      <div class="modal-backdrop"></div>
+      <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" style="text-align:center">
+        <div class="success-icon" id="cvReturnIcon">…</div>
+        <h3 class="modal-title" id="cvReturnTitle">Проверяем оплату</h3>
+        <p class="modal-sub" id="cvReturnText">Получаем подтверждение от Millida. Не закрывай страницу.</p>
+        <div class="success-details" id="cvReturnDetails"></div>
+        <button type="button" class="btn btn-primary btn-block" id="cvReturnClose">Закрыть</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector('#cvReturnClose').addEventListener('click', () => overlay.remove());
+
+    const title = overlay.querySelector('#cvReturnTitle');
+    const message = overlay.querySelector('#cvReturnText');
+    const icon = overlay.querySelector('#cvReturnIcon');
+    let checking = false;
+    let timer = null;
+
+    async function check() {
+      if (checking) return;
+      checking = true;
+      try {
+        const response = await fetch('https://cubevanilla-payment.matvejminkevic46.workers.dev/api/invoice/' + encodeURIComponent(invoiceId), { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Не удалось проверить статус платежа.');
+        if (data.status === 'paid' || data.status === 'delivered') {
+          if (timer) clearInterval(timer);
+          icon.textContent = '✓';
+          title.textContent = 'Оплата принята!';
+          message.textContent = 'Millida подтвердила платёж. Заказ оформлен.';
+          overlay.querySelector('#cvReturnDetails').innerHTML =
+            '<div><span>Ник</span><b>' + esc(order.nickname) + '</b></div>' +
+            '<div><span>Товар</span><b>' + esc(order.product) + '</b></div>' +
+            '<div><span>Сумма</span><b>' + money(order.amount || 0) + '</b></div>';
+          sessionStorage.removeItem('cv_order');
+          sessionStorage.removeItem('cv_invoice_id');
+          sessionStorage.removeItem('cv_payment_url');
+          sessionStorage.removeItem('cv_order_token');
+          sessionStorage.removeItem('cv_invoice_created_at');
+        } else if (['failed', 'cancelled', 'refunded'].includes(data.status)) {
+          if (timer) clearInterval(timer);
+          icon.textContent = '!';
+          title.textContent = 'Платёж не завершён';
+          message.textContent = 'Millida сообщает, что счёт отменён или платёж не прошёл. Вернись в магазин и создай новый заказ.';
+        } else {
+          message.textContent = 'Платёж пока не подтверждён. Статус проверяется автоматически…';
+        }
+      } catch (error) {
+        message.textContent = error.message || 'Ошибка проверки. Повторяем попытку…';
+      } finally {
+        checking = false;
+      }
+    }
+    check();
+    timer = setInterval(check, 5000);
+    history.replaceState({}, '', window.location.pathname + window.location.hash);
   }
 
   function initNav() {
@@ -608,5 +691,6 @@
     initRules();
     initCheckout();
     initNav();
+    initPaymentReturn();
   });
 })();
