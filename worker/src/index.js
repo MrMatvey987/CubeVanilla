@@ -131,7 +131,7 @@ export default {
         if (!/^[A-Za-z0-9_-]{1,120}$/.test(id)) return json({ error: "Некорректный ID счёта." }, 400, headers);
         const result = await millida("/invoices/" + encodeURIComponent(id), env);
         if (result.error) return json({ error: "Не удалось проверить счёт.", providerStatus: result.status }, 502, headers);
-        return json({ id: String(result.data.id || id), status: result.data.status, amountKopecks: result.data.amountKopecks, paidAt: result.data.paidAt || null }, 200, headers);
+        return json({ id: String(result.data.id || id), status: result.data.status, amountKopecks: result.data.amountKopecks, paymentUrl: result.data.paymentUrl || null, paidAt: result.data.paidAt || null }, 200, headers);
       }
       return json({ error: "Not found" }, 404, headers);
     } catch (error) {
