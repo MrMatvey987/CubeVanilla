@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-</div>
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
   <div class="bg-grid"></div>
@@ -60,69 +59,15 @@
           <div class="pay-secure">🔒 Оплата проходит через защищённого провайдера. Мы не храним данные карты.</div>
         </section>
 
-        <!-- Правая колонка: карта -->
-        <section class="pay-card cp-panel reveal visible" id="payCardPanel" hidden>
-          <div class="pay-status"><span class="pulse-dot"></span><span>Оплата картой</span></div>
-          <h3 class="pay-qr-title">Введи данные карты</h3>
-          <p class="pay-qr-hint">Принимаются российские и зарубежные карты.</p>
-          <div class="card-brands">
-            <span class="card-brand-chip" style="background:linear-gradient(135deg,#00a550,#8bc34a)">МИР</span>
-            <span class="card-brand-chip" style="background:linear-gradient(135deg,#1a1f71,#3a6fc4)">VISA</span>
-            <span class="card-brand-chip" style="background:linear-gradient(135deg,#eb001b,#f79e1b)">Mastercard</span>
-            <span class="card-brand-chip" style="background:linear-gradient(135deg,#2e77bc,#016fd0)">AMEX</span>
-          </div>
-          <form id="payCardForm" novalidate>
-            <label class="field">
-              <span>Номер карты <b>*</b></span>
-              <div class="card-input-wrap">
-                <input type="text" id="payCardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" />
-                <span class="card-input-brand" id="payCardBrand">💳</span>
-              </div>
-              <small class="field-error" data-error-for="cardNumber"></small>
-            </label>
-            <div class="form-row">
-              <label class="field">
-                <span>Срок действия <b>*</b></span>
-                <input type="text" id="payCardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="ММ/ГГ" />
-                <small class="field-error" data-error-for="expiry"></small>
-              </label>
-              <label class="field">
-                <span>CVV / CVC <b>*</b></span>
-                <input type="password" id="payCardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="•••" />
-                <small class="field-error" data-error-for="cvv"></small>
-              </label>
-            </div>
-            <label class="field">
-              <span>Имя владельца <b>*</b></span>
-              <input type="text" id="payCardHolder" autocomplete="cc-name" placeholder="IVAN IVANOV" />
-              <small class="field-error" data-error-for="holder"></small>
-            </label>
-            <label class="agreement">
-              <input type="checkbox" id="payCardAgree" />
-              <span class="agreement-box"></span>
-              <span>Я согласен(на) с <a href="rules.html">правилами сервера</a> и обработкой персональных данных.</span>
-            </label>
-            <small class="field-error" data-error-for="agree"></small>
-            <button type="submit" class="btn btn-primary btn-block" id="payCardPayBtn">Оплатить · —</button>
-          </form>
-          <p class="pay-demo-note">Демо-форма: данные карты не отправляются и не сохраняются. Для реального приёма подключи защищённые поля провайдера.</p>
-        </section>
-
-        <!-- Правая колонка: QR -->
+        <!-- Правая колонка: защищённая оплата Millida -->
         <section class="pay-card pay-card-qr cp-panel reveal visible" id="payQrPanel">
-          <div class="pay-status" id="payStatus"><span class="pulse-dot"></span><span id="payStatusText">Ожидаем оплату</span></div>
-          <h3 class="pay-qr-title">Оплати через СБП</h3>
-          <p class="pay-qr-hint" id="payQrHint">Отсканируй QR-код</p>
-          <div class="qr-frame">
-            <div class="qr-inner" id="qrCode"></div>
-            <div class="qr-loader" id="qrLoader">Генерация QR-кода…</div>
-          </div>
-          <div class="pay-timer">Код действителен: <b id="payTimer">15:00</b></div>
+          <div class="pay-status"><span class="pulse-dot"></span><span id="payStatusText">Создаём счёт…</span></div>
+          <h3 class="pay-qr-title">Защищённая оплата</h3>
+          <p class="pay-qr-hint">Оплата проходит на защищённой странице Millida. Данные банковской карты сайт CubeVanilla не запрашивает и не хранит.</p>
           <div class="pay-actions">
-            <button class="btn btn-primary btn-block" id="paidBtn">Я оплатил</button>
+            <button class="btn btn-primary btn-block" id="paidBtn" disabled>Подождите…</button>
             <button class="btn btn-outline btn-block" id="copyPayLinkBtn" hidden>Скопировать ссылку на оплату</button>
           </div>
-          <p class="pay-demo-note" id="payDemoNote" hidden>Демо-режим: реальные деньги не списываются. Подключи бэкенд провайдера, чтобы принимать платежи.</p>
         </section>
       </div>
 
@@ -167,7 +112,6 @@
   </footer>
 
   <script src="config.js"></script>
-  <script src="qrcode.min.js"></script>
   <script src="app.js"></script>
   <script src="pay.js"></script>
   <script src="effects.js"></script>
