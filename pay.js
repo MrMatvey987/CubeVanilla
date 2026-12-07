@@ -8,13 +8,20 @@
   try { order = JSON.parse(sessionStorage.getItem('cv_order') || 'null'); } catch { order = null; }
   if (!order) { $('#payNoOrder').hidden = false; $('#payContent').hidden = true; return; }
 
-  $('#payCardPanel').hidden = true;
-  $('#payQrPanel').hidden = false;
-  $('.qr-frame').hidden = true;
-  $('.pay-timer').hidden = true;
-  $('#copyPayLinkBtn').hidden = true;
-  $('#paidBtn').textContent = 'Перейти к оплате';
-  $('#payStatusText').textContent = 'Создаём защищённый счёт Millida…';
+  const cardPanel = $('#payCardPanel');
+if (cardPanel) cardPanel.hidden = true;
+
+const qrPanel = $('#payQrPanel');
+if (qrPanel) qrPanel.hidden = false;
+
+const qrFrame = $('.qr-frame');
+if (qrFrame) qrFrame.hidden = true;
+
+const payTimer = $('.pay-timer');
+if (payTimer) payTimer.hidden = true;
+
+const copyPayLinkBtn = $('#copyPayLinkBtn');
+if (copyPayLinkBtn) copyPayLinkBtn.hidden = true;
 
   const rows = [['Ник игрока', order.nickname], ['Товар', order.product]];
   if (order.duration) rows.push(['Срок', order.duration]);
