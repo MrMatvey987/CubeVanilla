@@ -190,9 +190,9 @@
       <button class="modal-close" data-close aria-label="Закрыть">×</button>
       <div id="checkoutFormWrap">
         <div class="modal-head">
-          <span class="section-kicker" id="checkoutKicker">ШАГ 1 ИЗ 2 · ДАННЫЕ</span>
+          <span class="section-kicker" id="checkoutKicker">ОФОРМЛЕНИЕ ЗАКАЗА</span>
           <h3 class="modal-title">Покупка: <span id="checkoutProductName">—</span></h3>
-          <p class="modal-sub" id="checkoutSub">Заполни данные и согласись с правилами сервера.</p>
+          <p class="modal-sub" id="checkoutSub">Заполни данные, прими соглашение и перейди к оплате через Millida.</p>
         </div>
         <form id="checkoutForm" novalidate>
           <!-- Шаг 1 -->
@@ -240,29 +240,14 @@
             <small class="field-error" data-error-for="agree"></small>
           </div>
 
-          <!-- Шаг 2 -->
-          <div id="checkoutStep2" class="checkout-step" hidden>
-            <div class="payment-step-head">
-              <span class="section-kicker">ШАГ 2 ИЗ 2</span>
-              <h4>Выбери способ оплаты</h4>
-              <p>Нажми на удобный способ, затем подтверди оплату.</p>
-            </div>
-            <div class="payment-grid" id="paymentMethods"></div>
-            <small class="field-error" data-error-for="payment"></small>
-          </div>
+
 
           <div class="checkout-total">
             <div><span class="checkout-total-label">К оплате</span><span class="checkout-total-old" id="totalOld"></span></div>
             <span class="checkout-total-value" id="totalValue">—</span>
           </div>
 
-          <div id="actionsStep1">
-            <button type="button" class="btn btn-primary btn-block" id="toPaymentBtn" disabled>Оплатить →</button>
-          </div>
-          <div id="actionsStep2" hidden>
-            <button type="button" class="btn btn-ghost btn-block" id="backToDetailsBtn">← Назад к данным</button>
-            <button type="submit" class="btn btn-primary btn-block" id="payBtn" disabled>Подтвердить оплату</button>
-          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="toPaymentBtn" disabled>Оплатить</button>
           <p class="secure-note">🔒 Данные не сохраняются на сервере. Ник укажи внимательно — товар выдаётся строго на него.</p>
         </form>
       </div>
