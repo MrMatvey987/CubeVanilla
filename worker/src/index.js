@@ -109,8 +109,8 @@ export default {
             description,
             playerNickname: input.nickname,
             customerEmail: input.email,
-            successUrl: env.SUCCESS_URL,
-            failureUrl: env.FAILURE_URL
+            successUrl: "https://mrmatvey987.github.io/CubeVanilla/?payment=return",
+            failureUrl: "https://mrmatvey987.github.io/CubeVanilla/?payment=return"
           })
         });
         if (result.error) return json({ error: "Millida не смогла создать счёт.", providerStatus: result.status }, 502, headers);
