@@ -1,0 +1,8 @@
+name = "cubevanilla-payment"
+main = "src/index.js"
+compatibility_date = "2026-12-07"
+
+[vars]
+SITE_ORIGIN = "https://mrmatvey987.github.io"
+SUCCESS_URL = "https://mrmatvey987.github.io/CubeVanilla/shop/pay.html"
+FAILURE_URL = "https://mrmatvey987.github.io/CubeVanilla/shop/pay.html"
