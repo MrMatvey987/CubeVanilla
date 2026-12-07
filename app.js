@@ -570,6 +570,9 @@
       };
 
       if (C.paymentPage && C.paymentPage.enabled) {
+        // Новый заказ не должен повторно использовать старый счёт или QR.
+        sessionStorage.removeItem('cv_invoice_id');
+        sessionStorage.removeItem('cv_payment_url');
         sessionStorage.setItem('cv_order', JSON.stringify(order));
         window.location.href = 'pay.html';
         return;
