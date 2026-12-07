@@ -564,6 +564,8 @@
         amount: total,
         productId: currentProduct.id,
         qty: qty,
+        durationId: currentDuration ? currentDuration.id : '',
+        promoCode: discount > 0 ? $('#fieldPromo').value.trim().toUpperCase() : '',
         createdAt: Date.now()
       };
 
